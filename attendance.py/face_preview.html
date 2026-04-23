@@ -1,0 +1,126 @@
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Captured Class Faces | AI Attendance</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 30px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 850px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 18px;
+      padding: 35px;
+      box-shadow: 0px 15px 40px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(10px);
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 10px;
+      color: #38bdf8;
+    }
+
+    p {
+      font-size: 15px;
+      color: #cbd5e1;
+      margin-bottom: 25px;
+    }
+
+    img {
+      width: 100%;
+      max-width: 650px;
+      border-radius: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      margin-bottom: 25px;
+      box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    button {
+      padding: 12px 22px;
+      font-size: 15px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: 600;
+      margin: 10px;
+    }
+
+    .faculty-btn {
+      background: #22c55e;
+      color: white;
+    }
+
+    .faculty-btn:hover {
+      background: #16a34a;
+      transform: scale(1.05);
+    }
+
+    .home-btn {
+      background: #3b82f6;
+      color: white;
+    }
+
+    .home-btn:hover {
+      background: #2563eb;
+      transform: scale(1.05);
+    }
+
+    .reload-btn {
+      background: #facc15;
+      color: black;
+    }
+
+    .reload-btn:hover {
+      background: #eab308;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Captured Faces Preview</h1>
+    <p>This image shows multiple detected faces with bounding boxes.</p>
+
+    <img id="faceImage" src="http://127.0.0.1:5000/show-faces" alt="Captured Faces">
+
+    <div>
+      <button class="reload-btn" onclick="reloadImage()">Reload Image</button>
+      <button class="faculty-btn" onclick="goFaculty()">Go to Faculty Dashboard</button>
+      <button class="home-btn" onclick="goHome()">Back to Home</button>
+    </div>
+  </div>
+
+  <script>
+    function goFaculty() {
+      window.location.href = "faculty.html";
+    }
+
+    function goHome() {
+      window.location.href = "index.html";
+    }
+
+    function reloadImage() {
+      const img = document.getElementById("faceImage");
+      img.src = "http://127.0.0.1:5000/show-faces?time=" + new Date().getTime();
+    }
+  </script>
+</body>
+</html>

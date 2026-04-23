@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Smart Attendance System</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 30px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 900px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 18px;
+      padding: 35px;
+      box-shadow: 0px 15px 40px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(10px);
+    }
+
+    h1 {
+      font-size: 32px;
+      margin-bottom: 10px;
+      text-align: center;
+      color: #38bdf8;
+    }
+
+    p {
+      text-align: center;
+      font-size: 16px;
+      color: #cbd5e1;
+      margin-bottom: 30px;
+    }
+
+    .card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .box {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .box h2 {
+      margin-top: 0;
+      font-size: 20px;
+      color: #f1f5f9;
+    }
+
+    .box p {
+      text-align: left;
+      margin: 10px 0 0;
+      font-size: 14px;
+      color: #94a3b8;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 12px 22px;
+      font-size: 15px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: 600;
+    }
+
+    .start-btn {
+      background: #22c55e;
+      color: white;
+    }
+
+    .start-btn:hover {
+      background: #16a34a;
+      transform: scale(1.05);
+    }
+
+    .download-btn {
+      background: #3b82f6;
+      color: white;
+    }
+
+    .download-btn:hover {
+      background: #2563eb;
+      transform: scale(1.05);
+    }
+
+    .logout-btn {
+      background: #ef4444;
+      color: white;
+    }
+
+    .logout-btn:hover {
+      background: #dc2626;
+      transform: scale(1.05);
+    }
+
+    .status {
+      text-align: center;
+      margin-top: 25px;
+      font-size: 16px;
+      font-weight: bold;
+      color: #facc15;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 35px;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+
+    .highlight {
+      color: #38bdf8;
+      font-weight: bold;
+    }
+
+    @media (max-width: 700px) {
+      .card {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>AI Smart Attendance System</h1>
+    <p>
+      University Mini Project | Object Detection based Attendance using
+      <span class="highlight">Computer Vision</span>
+    </p>
+
+    <div class="card">
+      <div class="box">
+        <h2>📌 Project Objective</h2>
+        <p>
+          This system uses AI-based face detection to automatically detect a person
+          and mark attendance with date and time.
+        </p>
+      </div>
+
+      <div class="box">
+        <h2>⚙️ Technology Used</h2>
+        <p>
+          Python, Flask API, OpenCV Haar Cascade Classifier, Webcam Integration, CSV Attendance Log.
+        </p>
+      </div>
+
+      <div class="box">
+        <h2>🧠 AI Concept</h2>
+        <p>
+          Haar Cascade is used as an AI-based object detection model for detecting faces
+          in real-time video frames.
+        </p>
+      </div>
+
+      <div class="box">
+        <h2>📄 Output Generated</h2>
+        <p>
+          Attendance is stored in a CSV file containing student name, date, and time.
+          Captured face image is also saved for verification.
+        </p>
+      </div>
+    </div>
+
+    <div class="buttons">
+      <button class="start-btn" onclick="startAttendance()">Start Attendance</button>
+      <button class="download-btn" onclick="downloadCSV()">Download Attendance CSV</button>
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+
+    <div class="status" id="status">Loading student data...</div>
+
+    <footer>
+      Developed for University Submission | AI & Object Detection Mini Project
+    </footer>
+  </div>
+
+  <script>
+    window.onload = function () {
+      const data = localStorage.getItem("studentData");
+
+      if (!data) {
+        window.location.href = "register.html";
+      } else {
+        const student = JSON.parse(data);
+        document.getElementById("status").innerText =
+          "Welcome " + student.name + " (" + student.roll + ") - Ready to mark attendance.";
+      }
+    };
+
+    async function startAttendance() {
+      document.getElementById("status").innerText = "Starting camera... Please wait.";
+
+      try {
+        const res = await fetch("http://127.0.0.1:5000/start-attendance");
+        const data = await res.json();
+
+        document.getElementById("status").innerText = data.message;
+
+        setTimeout(() => {
+          window.location.href = "face_preview.html";
+        }, 1500);
+
+      } catch (err) {
+        document.getElementById("status").innerText =
+          "Backend not running! Please start Flask server (python app.py).";
+      }
+    }
+
+    function downloadCSV() {
+      window.location.href = "http://127.0.0.1:5000/download-attendance";
+    }
+
+    function logout() {
+      localStorage.removeItem("studentData");
+      window.location.href = "register.html";
+    }
+  </script>
+</body>
+</html>
